@@ -88,6 +88,8 @@ function renderHome() {
       ...SITE.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`),
     ].filter(Boolean).join("");
   }
+  const headshot = document.getElementById("headshot");
+  if (headshot) headshot.innerHTML = img(SITE.headshot, SITE.name, { lazy: false });
   document.querySelectorAll("[data-site-name]").forEach((n) => (n.textContent = SITE.name));
   document.querySelectorAll("[data-site-role]").forEach((n) => (n.textContent = SITE.role));
 
@@ -103,6 +105,20 @@ function renderHome() {
 }
 
 /* ---------- Project detail (fits one screen) ---------- */
+
+// A step shows one photo (image) or several (images), each opening on its own.
+function stepMedia(s) {
+  const figure = (src, alt, caption, fit, full) =>
+    `<figure class="step-media${fit === "contain" ? " contain" : ""}" data-zoom${full ? ` data-full="${esc(full)}"` : ""} data-caption="${esc(stripTags(caption))}">${img(src, alt, { lazy: false })}</figure>`;
+  if (!s.images) return figure(s.image, s.title, `${s.title} — ${s.text}`, s.fit, s.full);
+  if (s.images.length === 1) {
+    const [m] = s.images;
+    return figure(m.src, m.caption || s.title, m.caption || s.title, m.fit, m.full);
+  }
+  return `<div class="step-media-group${s.images.length === 3 ? " three" : ""}">${s.images
+    .map((m) => figure(m.src, m.caption || s.title, m.caption || s.title, m.fit, m.full))
+    .join("")}</div>`;
+}
 
 function renderProject() {
   const root = document.getElementById("project");
@@ -136,13 +152,12 @@ function renderProject() {
         ${links ? `<div class="project-links">${links}</div>` : ""}
       </div>
     </header>
-    <ol class="steps" style="--cols:${cols};--rows:${Math.ceil(n / cols)}">
+    <ol class="steps${p.portrait || p.steps.some((s) => s.images?.length > 1) ? " tall" : ""}${p.portrait ? " portrait" : ""}" style="--cols:${cols};--rows:${Math.ceil(n / cols)}">
       ${p.steps
         .map(
           (s, i) => `
         <li class="step${i >= cols ? " next-row" : ""}">
-          <span class="step-num">${String(i + 1).padStart(2, "0")}</span>
-          <figure class="step-media" data-zoom data-caption="${esc(`${stripTags(s.title)} — ${stripTags(s.text)}`)}">${img(s.image, s.title, { lazy: false })}</figure>
+          <div class="step-frame">${stepMedia(s)}</div>
           <h2 class="step-title">${s.title}</h2>
           <p class="step-text">${s.text}</p>
         </li>`
@@ -235,7 +250,7 @@ function initLightbox() {
     const fig = e.target.closest("[data-zoom]");
     if (fig && !box.contains(fig)) {
       const src = fig.querySelector("img");
-      boxImg.src = src.currentSrc || src.src;
+      boxImg.src = fig.dataset.full || src.currentSrc || src.src;
       boxImg.alt = src.alt;
       caption.textContent = fig.dataset.caption || "";
       box.classList.add("open");

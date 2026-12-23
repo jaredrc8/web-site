@@ -11,11 +11,12 @@
 const SITE = {
   name: "Jared Crebo",
   role: "Mechanical Engineer",
-  email: "you@example.com",
-  resume: "resume.pdf",                       // drop your resume in the root folder
+  email: "jared.crebo@ucalgary.ca",
+  resume: "JaredCrebo_Resume.pdf",            // file in the root folder
+  headshot: "images/headshot-web.jpg",            // add your photo here; grey placeholder until then
   links: [
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/your-profile" },
-    { label: "GitHub",   url: "https://github.com/your-username" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/jaredcrebo/" },
+    { label: "GitHub",   url: "https://github.com/jaredrc8" },
   ],
 };
 
@@ -24,115 +25,188 @@ const SITE = {
    id        → used in the URL: project.html?id=<id>
    steps     → the workflow shown on the project page, start to finish.
                2–4 steps show as one row; 5–8 steps wrap into two rows.
+               Each step has one photo (image: "...") or up to three (images: [{ src, caption }, ...]).
+               With three, the first is shown large above the other two, which are portrait.
+               Add full: "..." to open a different (wider) version when clicked.
+               Add fit: "contain" to show a diagram whole instead of cropping it.
+               Add portrait: true to a project whose single images are all tall (3:4).
    -------------------------------------------------------------------------- */
 const PROJECTS = [
   {
-    id: "autonomous-rover",
-    title: "Autonomous Survey Rover",
-    affiliation: "University Capstone",
-    date: "2025",
-    cover: "images/placeholder.svg",
+    id: "hypersonic-cfd-solver",
+    title: "Hypersonic CFD Solver Development",
+    affiliation: "M.Sc. Research, University of Calgary",
+    date: "Sep 2025 – Present",
+    cover: "images/cfsm/cover.svg",
     summary:
-      "A four-wheel rover that maps outdoor terrain using LiDAR and plans its own path between GPS waypoints.",
+      "New physics and boundary conditions for a finite element solver that simulates nonequilibrium hypersonic flows.",
     overview:
-      "Led a team of five to design, build and test a rover capable of autonomously surveying a 1-acre site. I owned the chassis design, suspension analysis and the integration of the sensor mast.",
-    tags: ["SolidWorks", "FEA", "ROS 2", "Rapid Prototyping"],
-    links: [{ label: "Final Report (PDF)", url: "#" }],
+      "My master's research extends a finite element CFD solver written in Fortran. The work covers ionizing flow chemistry, multi-temperature nonequilibrium models, weakly enforced Dirichlet boundary conditions, and fluid-structure interaction (FSI).",
+    tags: ["Fortran", "Finite Element Method", "Hypersonics", "Thermochemistry", "FSI"],
+    links: [],
+    portrait: true,
     steps: [
       {
-        title: "Requirements & Concepts",
-        text: "Translated the sponsor's needs into measurable requirements, then scored six drivetrain concepts in a weighted decision matrix.",
-        image: "images/placeholder.svg",
+        title: "Ionization Chemistry",
+        text: "Implementing ionization chemistry for high-temperature air, from dissociation and Zeldovich exchange to associative and electron impact ionization.",
+        images: [
+          { src: "images/cfsm/ionization-chemistry.svg", caption: "Reaction pathway from air molecules to ions and free electrons", fit: "contain" },
+        ],
       },
       {
-        title: "CAD & Analysis",
-        text: "Modelled the full assembly in SolidWorks and ran FEA on the chassis under a 3g drop load, cutting frame mass by 22%.",
-        image: "images/placeholder.svg",
+        title: "Thermal Nonequilibrium",
+        text: "Implemented multi-temperature models, since a molecule's energy modes do not all reach equilibrium at the same rate in hypersonic flow.",
+        images: [
+          { src: "images/cfsm/energy-modes.svg", caption: "Energy modes of a diatomic molecule", fit: "contain" },
+        ],
       },
       {
-        title: "Fabrication",
-        text: "Machined aluminium plates, TIG-welded the frame and 3D-printed the sensor housings in PETG.",
-        image: "images/placeholder.svg",
+        title: "Wall Boundary Conditions",
+        text: "Added weakly enforced Dirichlet boundary conditions to accurately predict heat flux and skin friction on coarse boundary meshes.",
+        images: [
+          { src: "images/cfsm/boundary-layer.svg", caption: "Structure of a laminar hypersonic boundary layer (concept, not to scale)", fit: "contain" },
+        ],
       },
       {
-        title: "Testing & Results",
-        text: "Completed 14 field runs with a mean waypoint error of 0.3 m, beating the 0.5 m target.",
-        image: "images/placeholder.svg",
+        title: "Fluid-Structure Interaction (FSI)",
+        text: "Benchmarking a hypersonic FSI framework that couples structural Kirchhoff-Love shells to the finite element flow solver.",
+        images: [
+          { src: "images/cfsm/fsi-concept.svg", caption: "Concept: a shock wave striking a flexible panel and making it oscillate (not to scale)", fit: "contain" },
+        ],
       },
     ],
   },
   {
-    id: "heat-exchanger-rig",
-    title: "Heat Exchanger Test Rig",
-    affiliation: "Internship — Company Name",
-    date: "Summer 2024",
-    cover: "images/placeholder.svg",
+    id: "rocket-nozzle",
+    title: "Rocket Nozzle Design & Fluid-Thermal-Structural Interaction",
+    affiliation: "Western Canada Aerospace Initiative (WCAN)",
+    date: "Dec 2025 – Dec 2026",
+    cover: "images/nozzle/cover.jpg",
     summary:
-      "A bench-top rig for validating the thermal performance of compact plate heat exchangers.",
+      "A 6.2 kN liquid rocket nozzle designed by coupling compressible CFD to thermal and structural FEA.",
     overview:
-      "Designed and commissioned a test rig to replace an outsourced validation process, reducing test turnaround from three weeks to two days.",
-    tags: ["Thermodynamics", "LabVIEW", "P&ID", "Instrumentation"],
+      "Designed the nozzle and housing for a 6.2 kN liquid rocket engine. I predicted the heat flux with compressible CFD, then carried those loads into thermal and structural FEA, iterating to a factor of safety of 2.7 for a 6 s static fire.",
+    tags: ["SolidWorks", "Pointwise", "OpenFOAM", "Femap", "Thermal FEA", "Structural FEA"],
     links: [],
     steps: [
       {
-        title: "Problem Definition",
-        text: "Mapped the existing outsourced workflow and defined the flow, temperature and accuracy ranges the rig needed to cover.",
-        image: "images/placeholder.svg",
+        title: "Geometry Design",
+        text: "Modelled the nozzle and housing in SolidWorks, then refined the design as each round of analysis came back.",
+        image: "images/nozzle/cad-section.jpg",
+        fit: "contain",
       },
       {
-        title: "System Design",
-        text: "Drew the P&ID, sized pumps and heaters, and selected thermocouples and flow meters to hit ±2% uncertainty.",
-        image: "images/placeholder.svg",
+        title: "Compressible CFD",
+        text: "Built an axisymmetric structured mesh in Pointwise (y+ < 1) and ran rhoCentralFoam with k–ω SST at 6.2 MPa and 3223 K inlet conditions to predict heat flux.",
+        images: [
+          { src: "images/nozzle/cfd-mesh.jpg", caption: "Axisymmetric structured mesh", fit: "contain" },
+          { src: "images/nozzle/cfd-mach.jpg", caption: "Mach number from compressible CFD", fit: "contain" },
+        ],
       },
       {
-        title: "Build & Commissioning",
-        text: "Assembled the rig with the shop team and wrote a LabVIEW DAQ program for live logging and safety interlocks.",
-        image: "images/placeholder.svg",
+        title: "Transient Thermal FEA",
+        text: "Mapped the CFD heat flux onto a transient heat transfer model in Femap to simulate the 6 s hot fire, with convection and radiation on the outer surfaces.",
+        images: [
+          { src: "images/nozzle/thermal-fea.jpg", caption: "Nozzle and housing temperature [K]", fit: "contain" },
+        ],
       },
       {
-        title: "Validation",
-        text: "Matched vendor data within 3% across 40 test points; the rig is now used for all incoming units.",
-        image: "images/placeholder.svg",
+        title: "Static Structural FEA",
+        text: "Combined the CFD pressure with the temperatures at 6 s to find the stress in the nozzle. The final design reached a factor of safety of 2.7.",
+        images: [
+          { src: "images/nozzle/structural-fea.jpg", caption: "Maximum principal stress [Pa]", fit: "contain" },
+        ],
       },
     ],
   },
   {
-    id: "carbon-bike-frame",
-    title: "Carbon Fibre Bike Frame",
-    affiliation: "Personal Project",
-    date: "2023",
-    cover: "images/placeholder.svg",
+    id: "uav-aerodynamics-capstone",
+    title: "UAV Aerodynamic Database & Flight Model",
+    affiliation: "Capstone, University of Calgary",
+    date: "Sep 2023 – Apr 2024",
+    cover: "images/capstone/field-uav.jpg",
     summary:
-      "A hand-laid carbon fibre road frame built from tube-to-tube lugs in a home workshop.",
+      "A CFD-built aerodynamic database for a 3 m span UAV, checked against autonomous flight data.",
     overview:
-      "Taught myself composite layup to build a road bike frame from scratch, from geometry design to the first 1,000 km.",
-    tags: ["Composites", "Fixture Design", "Fusion 360"],
+      "Built an aerodynamic derivative database for a 3 m span fixed-wing UAV from CFD, then used it to drive a 6-degree-of-freedom (6-DoF) flight model validated against real flight telemetry. Placed 3rd in the University of Calgary's 2024 Mechanical Engineering Design Competition.",
+    tags: ["SolidWorks", "Pointwise", "OpenFOAM", "MATLAB & Simulink", "ArduPilot", "Flight Testing"],
     links: [],
     steps: [
       {
-        title: "Geometry",
-        text: "Designed frame geometry around my fit measurements and modelled the tube set in Fusion 360.",
-        image: "images/placeholder.svg",
+        title: "Geometry Design",
+        text: "Started from a 3D scan of the UAV and built SolidWorks models with the control surfaces deflected for roll, yaw and pitch.",
+        images: [
+          { src: "images/capstone/scan.jpg", caption: "3D scan of the UAV", fit: "contain" },
+          { src: "images/capstone/cad.jpg", caption: "SolidWorks model", fit: "contain" },
+        ],
       },
       {
-        title: "Jig & Tooling",
-        text: "Built an adjustable aluminium extrusion jig to hold tubes at the correct angles during bonding.",
-        image: "images/placeholder.svg",
+        title: "Incompressible CFD",
+        text: "Ran 14 simpleFoam simulations on 5 Pointwise meshes with Spalart–Allmaras, covering cruise, roll, yaw and pitch, and verified grid convergence.",
+        images: [
+          { src: "images/capstone/cfd-mesh.jpg", caption: "Pointwise mesh around the UAV", fit: "contain" },
+          { src: "images/capstone/streamlines.jpg", caption: "Streamlines from CFD", fit: "contain" },
+        ],
       },
       {
-        title: "Layup",
-        text: "Wrapped joints with unidirectional and woven prepreg, then vacuum-bagged and cured each junction.",
-        image: "images/placeholder.svg",
+        title: "Dynamic Flight Model",
+        text: "Fed the aerodynamic coefficients and control derivatives into a 6-DoF Simulink model with its own control system, then compared its response with flight data.",
+        images: [
+          { src: "images/capstone/simulink-model.jpg", caption: "Control system and 6-DoF flight model in Simulink", fit: "contain" },
+          { src: "images/capstone/altitude-comparison.jpg", caption: "Altitude response: flight model vs. flight data", fit: "contain" },
+        ],
       },
       {
-        title: "Finishing",
-        text: "Sanded, clear-coated and faced the bottom bracket and head tube for a precise fit.",
-        image: "images/placeholder.svg",
+        title: "Flight Testing",
+        text: "Flew the UAV autonomously along a planned waypoint route with ArduPilot, recording the telemetry used to validate the flight model.",
+        images: [
+          { src: "images/capstone/field-uav.jpg", caption: "UAV ready for its flight test" },
+          { src: "images/capstone/field-ground-station-tall.jpg", full: "images/capstone/field-ground-station.jpg", caption: "ArduPilot ground station and radio controller" },
+          { src: "images/capstone/field-flight-tall.jpg", full: "images/capstone/field-flight.jpg", caption: "UAV in flight" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "schulich-uav",
+    title: "Carbon Fiber UAV: Design, Build, Fly",
+    affiliation: "Lead Mechanical Engineer, Schulich UAV",
+    date: "Sep 2019 – Sep 2023",
+    cover: "images/schulichuav/airdrop.jpg",
+    summary:
+      "A 3.5 m span carbon fiber UAV designed, built and flown by a 50-student team for AUVSI SUAS 2023.",
+    overview:
+      "Directed 50 students to design, build and fly a 12.5 kg, 3.5 m span UAV for the AUVSI Student Unmanned Aerial Systems (SUAS) 2023 competition. It flies autonomously, carries a camera gimbal in the nose and airdrops a 2.5 kg payload.",
+    tags: ["Team Leadership", "SolidWorks", "XFLR5", "Femap", "Nastran", "Composites", "CNC Machining", "ArduPilot"],
+    links: [],
+    steps: [
+      {
+        title: "Aerodynamic & Geometry Design",
+        text: "Optimized lift-to-drag in XFLR5 for a 22 m/s cruise and modelled the aircraft in SolidWorks. It proved a 20 km range, beating the 19 km requirement.",
+        image: "images/schulichuav/cad.jpg",
+        fit: "contain",
       },
       {
-        title: "Ride Testing",
-        text: "Static load tested the frame to 1.5× rider weight, then logged over 1,000 km without issue.",
-        image: "images/placeholder.svg",
+        title: "Structural Analysis",
+        text: "Built a carbon fiber material model from in-house testing, then validated the wing in Femap and Nastran for cruise, dive and banking turns.",
+        image: "images/schulichuav/wing-fea.jpg",
+        fit: "contain",
+      },
+      {
+        title: "Composite Manufacturing",
+        text: "Made the wings, stabilizer and fuselage by wet layup over CNC-machined molds, cured under vacuum.",
+        images: [
+          { src: "images/schulichuav/vacuum-bag.jpg", caption: "Carbon fiber fuselage layup under vacuum" },
+          { src: "images/schulichuav/wings.jpg", caption: "Carbon fiber wings and stabilizer" },
+        ],
+      },
+      {
+        title: "Flight Testing & Competition",
+        text: "Flew the UAV with ArduPilot and dropped a payload in mid-flight, then competed at SUAS 2023 in St. Mary's, Maryland.",
+        images: [
+          { src: "images/schulichuav/taxi.jpg", caption: "UAV taxiing on the runway" },
+          { src: "images/schulichuav/airdrop.jpg", caption: "Successful mid-flight payload drop" },
+        ],
       },
     ],
   },
@@ -150,49 +224,82 @@ const PROJECTS = [
    -------------------------------------------------------------------------- */
 const TRAVELS = [
   {
-    id: "iceland",
-    title: "Iceland's Ring Road",
-    location: "Iceland",
-    date: "June 2025",
+    id: "malaysia-2026",
+    title: "Malaysia",
+    location: "",                             // optional, shown before the date
+    date: "2026",
     cover: "images/placeholder.svg",
-    summary:
-      "Ten days, 1,300 kilometres and very little darkness driving the full loop around the island.",
+    summary: "Exploring family roots in Malaysia.",
     content: [
-      { type: "text", text: "We landed in Keflavík just after midnight, and the sun was still hanging above the horizon. That set the tone for the whole trip — days that simply never ended." },
-      { type: "heading", text: "The South Coast" },
-      { type: "text", text: "The first three days took us past Seljalandsfoss, the black sand at Reynisfjara and the glacier lagoon at Jökulsárlón. Every stop felt like it should have been the highlight." },
-      { type: "image", src: "images/placeholder.svg", caption: "Jökulsárlón at 11 pm.", wide: true },
-      { type: "text", text: "Write as much or as little as you like between photos. Paragraphs flow naturally and the page simply grows as you add more blocks." },
+      { type: "text", text: "Story coming soon." },
+      { type: "image", src: "images/placeholder.svg", caption: "", wide: true },
       { type: "gallery", images: [
-        { src: "images/placeholder.svg", caption: "Seljalandsfoss" },
-        { src: "images/placeholder.svg", caption: "Reynisfjara" },
-      ] },
-      { type: "heading", text: "The East Fjords" },
-      { type: "text", text: "Quieter roads, tiny fishing villages and fog that rolled in off the water every afternoon." },
-      { type: "quote", text: "If you don't like the weather in Iceland, wait five minutes." },
-      { type: "gallery", images: [
-        { src: "images/placeholder.svg" },
-        { src: "images/placeholder.svg" },
-        { src: "images/placeholder.svg" },
+        { src: "images/placeholder.svg", caption: "" },
+        { src: "images/placeholder.svg", caption: "" },
       ] },
     ],
   },
   {
-    id: "japan",
-    title: "Kyoto & Osaka",
-    location: "Japan",
-    date: "March 2024",
+    id: "silk-road-2025",
+    title: "Silk Road",
+    location: "",                             // optional, shown before the date
+    date: "2025",
     cover: "images/placeholder.svg",
-    summary:
-      "Temples at sunrise, cherry blossoms and far too much street food across two weeks in Kansai.",
+    summary: "In the footsteps of Marco Polo: Hitchhiking solo from China to Italy on the ancient Silk Road.",
     content: [
-      { type: "text", text: "We timed the trip for cherry blossom season, which meant crowds — but also meant waking up at 5 am to have Fushimi Inari almost to ourselves." },
-      { type: "image", src: "images/placeholder.svg", caption: "Fushimi Inari before the crowds." },
-      { type: "heading", text: "Osaka After Dark" },
-      { type: "text", text: "Dotonbori at night is sensory overload in the best way. Takoyaki, okonomiyaki and kushikatsu, repeated nightly." },
+      { type: "text", text: "Story coming soon." },
+      { type: "image", src: "images/placeholder.svg", caption: "", wide: true },
       { type: "gallery", images: [
-        { src: "images/placeholder.svg", caption: "Dotonbori" },
-        { src: "images/placeholder.svg", caption: "Kuromon Market" },
+        { src: "images/placeholder.svg", caption: "" },
+        { src: "images/placeholder.svg", caption: "" },
+      ] },
+    ],
+  },
+  {
+    id: "japan-2024",
+    title: "Japan",
+    location: "",                             // optional, shown before the date
+    date: "2024",
+    cover: "images/placeholder.svg",
+    summary: "First solo trip abroad, exploring Tokyo, Kyoto and Osaka.",
+    content: [
+      { type: "text", text: "Story coming soon." },
+      { type: "image", src: "images/placeholder.svg", caption: "", wide: true },
+      { type: "gallery", images: [
+        { src: "images/placeholder.svg", caption: "" },
+        { src: "images/placeholder.svg", caption: "" },
+      ] },
+    ],
+  },
+  {
+    id: "south-america-2023",
+    title: "South America",
+    location: "",                             // optional, shown before the date
+    date: "2023",
+    cover: "images/placeholder.svg",
+    summary: "Across the Andes and Amazon: Ecuador, Peru, Bolivia, Chile, Argentina, Brazil.",
+    content: [
+      { type: "text", text: "Story coming soon." },
+      { type: "image", src: "images/placeholder.svg", caption: "", wide: true },
+      { type: "gallery", images: [
+        { src: "images/placeholder.svg", caption: "" },
+        { src: "images/placeholder.svg", caption: "" },
+      ] },
+    ],
+  },
+  {
+    id: "europe-2022",
+    title: "Europe",
+    location: "",                             // optional, shown before the date
+    date: "2022",
+    cover: "images/placeholder.svg",
+    summary: "Iron Maiden concert in Berlin, then Amsterdam, Paris, and London.",
+    content: [
+      { type: "text", text: "Story coming soon." },
+      { type: "image", src: "images/placeholder.svg", caption: "", wide: true },
+      { type: "gallery", images: [
+        { src: "images/placeholder.svg", caption: "" },
+        { src: "images/placeholder.svg", caption: "" },
       ] },
     ],
   },

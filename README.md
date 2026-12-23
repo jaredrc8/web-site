@@ -4,7 +4,7 @@ Plain HTML, CSS and JavaScript. No build step.
 
 ## Editing content
 Everything lives in `js/data.js`:
-- `SITE`: your name, role, email, resume path and profile links
+- `SITE`: your name, role, email, resume path, headshot path and profile links
 - `PROJECTS`: each project's card on the home page and its one-screen detail page (`project.html?id=...`)
 - `TRAVELS`: each trip's card on the travel page and its blog-style page (`trip.html?id=...`)
 
@@ -17,7 +17,9 @@ If a path is wrong, the image shows the grey placeholder.
 - Project step images are cropped to fit, so keep the subject centred.
 - Clicking any photo on a detail page opens it full size.
 
-Put your resume in the root folder as `resume.pdf`.
+Save your headshot as `images/headshot-web.jpg`. It is cropped to a 4:5 portrait.
+
+Your resume is `JaredCrebo_Resume.pdf` in the root folder. To update it, replace the file and keep the same name.
 
 ## Previewing
 Open `index.html` in a browser, or run `python3 -m http.server` and go to http://localhost:8000.
